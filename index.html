@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIVA GYM 대신점</title>
+<meta name="claude:search" content="VIVA GYM 대신점 헬스장 홈페이지. 스크롤하면 도면 그대로 지은 3D 매장을 입구부터 걸어서 둘러보고, 시설 도면과 코치진 소개, 오시는 길과 예약 버튼으로 이어진다. 흰 벽과 빨간 운동기구의 밝은 실내 3D 화면. 피트니스 센터 소개 사이트, 3D 매장 투어.">
+  <link rel="icon" href="assets/img/logo-gold.png">
+<meta name="description" content="대구 중구 대신센트럴자이 B1 비바짐 대신점. 머신존·프리웨이트·스트레칭룸·태닝룸.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=47">
+</head>
+<body>
+<script>try{if(document.createElement("canvas").getContext("webgl2"))document.body.classList.add("gl")}catch(e){}</script><!-- before first paint: the photo hero is never fetched when the 3D tour will run -->
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-word"><span>V</span><span>I</span><span>V</span><span>A</span><span class="gap"></span><span>G</span><span>Y</span><span>M</span></div>
+</div>
+
+<header class="top">
+  <a href="#hero" class="top-logo" aria-label="VIVA GYM 홈"><img src="assets/img/logo-gold.webp" alt="VIVA GYM" width="284" height="401"></a>
+  <nav class="top-nav">
+    <a href="floorplan.html">FACILITY</a><a href="coaches.html">COACHES</a><a href="#programs">PROGRAM</a><a href="#visit">LOCATION</a>
+  </nav>
+  <a class="btn-red top-cta" href="#visit">CONTACT</a>
+  <div class="top-sns">
+    <a href="https://pf.kakao.com/_nQxeDb" target="_blank" rel="noopener" aria-label="카카오톡 채널 상담"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c-4.7 0-8.5 2.9-8.5 6.6 0 2.4 1.6 4.5 4 5.6l-.8 3.1 3.5-2.2c.6.1 1.2.1 1.8.1 4.7 0 8.5-2.9 8.5-6.6S16.7 4.5 12 4.5z"/></svg></a>
+    <a href="https://www.instagram.com/vivagym_/" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.3" cy="6.7" r="1"/></svg></a>
+  </div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><span></span><span></span></button>
+</header>
+
+<nav id="menu" class="menu" aria-label="전체 메뉴" hidden>
+  <ul class="menu-list">
+    <li><a href="floorplan.html"><b>FACILITY</b></a></li>
+    <li><a href="coaches.html"><b>COACHES</b></a></li>
+    <li><a href="#programs"><b>PT CLASS</b></a></li>
+    <li><a href="#pass"><b>MEMBERSHIP</b></a></li>
+    <li><a href="#visit"><b>LOCATION</b></a></li>
+  </ul>
+  <p class="menu-foot"><a href="https://pf.kakao.com/_nQxeDb" target="_blank" rel="noopener">KAKAOTALK</a><a href="https://www.instagram.com/vivagym_/" target="_blank" rel="noopener">INSTAGRAM</a><a href="tel:0534237890">053-423-7890</a><span>대구 중구 달구벌대로 1955</span></p>
+</nav>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="gl-fx" aria-hidden="true"></div>
+
+<main>
+  <section id="tour" class="tour" aria-label="비바짐 3D 둘러보기">
+    <div class="round round--hero" data-t="0,0.12">
+      <h1 class="hero-title"><span class="ht-line">VIVA</span><span class="ht-line">GYM</span></h1>
+      <p class="hero-sub">THE STANDARD OF TRAINING</p>
+      <p class="hero-place">대구 중구 달구벌대로 1955 · 대신센트럴자이 상가 B1</p>
+    </div>
+    <div class="round" data-g="door" data-t="0,0"><p class="r-h">GATE</p><p class="r-s">Daesin Central Xi · B1</p></div>
+    <div class="round" data-g="corridor" data-t="0,0"><p class="r-h">GLASS WAY</p></div>
+    <div class="round" data-g="tanning" data-t="0,0"><p class="r-h r-h--tan"><svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="16"/><g><path d="M50 8v14M50 78v14M8 50h14M78 50h14M20 20l10 10M70 70l10 10M80 20L70 30M30 70L20 80"/></g></svg><span>TANNING'S<em>COOL</em></span></p><p class="r-s">InBody · Consult</p></div>
+    <div class="round" data-g="stretch" data-t="0,0"><p class="r-h">P.T. ROOM</p></div>
+    <div class="round" data-g="machine" data-t="0,0"><p class="r-h">MACHINE ROOM</p></div>
+    <div class="round" data-g="cardio" data-t="0,0"><p class="r-h">TREADMILL</p></div>
+    <div class="round" data-g="free" data-t="0,0"><p class="r-h">RACK · DUMBBELL</p></div>
+    <div class="round" data-g="shower" data-t="0,0"><p class="r-h">LOCKER · SHOWER</p></div>
+    <div class="round round--end" data-t="0.955,1.01"><p class="r-h">SET YOUR<br>STANDARD</p><a class="btn-red" href="coaches.html">MEET THE COACHES</a></div>
+  </section>
+
+  <section id="hero" class="hero">
+    <div class="hero-media"><img src="assets/img/hero.webp" alt="비바짐 대신점 프리웨이트존과 머신존 전경" loading="lazy"></div>
+    <span class="slot-tag">힉스필드 실사 단면도 영상 자리 · 지금은 매장 사진</span>
+    <div class="hero-copy">
+      <h1 class="hero-title"><span class="ht-line">VIVA</span><span class="ht-line">GYM</span></h1>
+      <p class="hero-sub">운동의 기준을 세우다.</p>
+      <p class="hero-place">대구 중구 · 대신센트럴자이 B1</p>
+    </div>
+    <div class="scroll-cue"><span></span>스크롤해서 입장</div>
+  </section>
+
+  <section id="run" class="run" aria-label="비바짐 공간 둘러보기">
+    <div class="stage">
+      <div class="layers">
+        <figure class="layer" data-zone="0"><img src="assets/img/zone-machine.webp" alt="머신존 전경" loading="lazy"></figure>
+        <figure class="layer" data-zone="1"><img src="assets/img/zone-free.webp" alt="스미스머신과 랙이 있는 프리웨이트존" loading="lazy"></figure>
+        <figure class="layer" data-zone="2"><img src="assets/img/zone-dumbbell.webp" alt="덤벨 랙" loading="lazy"></figure>
+        <figure class="layer" data-zone="3"><img src="assets/img/zone-run.webp" alt="러닝머신 줄" loading="lazy"></figure>
+        <figure class="layer" data-zone="4"><img src="assets/img/zone-stretch.webp" alt="거울 벽 스트레칭룸" loading="lazy"></figure>
+        <figure class="layer" data-zone="5"><img src="assets/img/zone-locker.webp" alt="락커 복도" loading="lazy"></figure>
+        <figure class="layer" data-zone="6"><img src="assets/img/zone-tanning.webp" alt="태닝룸 간판" loading="lazy"></figure>
+      </div>
+      <div class="flash" aria-hidden="true"></div>
+
+      <div class="zone-titles" aria-hidden="true">
+        <p class="zt">MACHINE</p><p class="zt">FREE WEIGHT</p><p class="zt">DUMBBELL</p><p class="zt">CARDIO</p><p class="zt">STRETCH</p><p class="zt">LOCKER</p><p class="zt">TANNING</p>
+      </div>
+
+      <ol class="zone-info">
+        <li><b>머신존</b><span>101호 헬스장 <em data-count="266">266</em>㎡</span></li>
+        <li><b>프리웨이트</b><span>스미스머신 · 파워랙 · 플레이트</span></li>
+        <li><b>덤벨존</b><span>거울 벽 앞 덤벨 랙</span></li>
+        <li><b>유산소</b><span>러닝머신 · 스텝밀</span></li>
+        <li><b>스트레칭룸</b><span>102호 · 거울 벽 · 소도구</span></li>
+        <li><b>락커 · 샤워</b><span>락커 <em data-count="72">72</em>개 · 샤워기 <em data-count="8">8</em>대</span></li>
+        <li><b>태닝룸</b><span>103호 · 태닝룸 <em data-count="2">2</em>실</span></li>
+      </ol>
+
+      <svg class="minimap" viewBox="0 0 1400 400" role="img" aria-label="비바짐 평면도 위 현재 위치">
+        <g class="mm-walls">
+          <rect x="135" y="0" width="500" height="395"/>
+          <rect x="5" y="140" width="130" height="255"/>
+          <rect x="635" y="55" width="150" height="140"/>
+          <rect x="785" y="55" width="175" height="140"/>
+          <rect x="1010" y="55" width="130" height="75"/>
+          <rect x="1140" y="55" width="220" height="75"/>
+          <path d="M635 0H1360V55"/>
+        </g>
+        <circle class="mm-dot" cx="330" cy="200" r="18"/>
+      </svg>
+      <span class="slot-tag slot-tag--run">구역 이어달리기 영상 자리 · 지금은 사진</span>
+    </div>
+  </section>
+
+  <section id="trainers" class="coaches" aria-label="코치 소개">
+    <div class="coaches-track">
+      <div class="coach coach--intro">
+        <p class="coach-bgname" aria-hidden="true">COACHES COACHES COACHES</p>
+        <h2 class="sec-title">THE<br>COACHES</h2>
+        <p class="sec-lead">Coached by athletes who proved it on stage.</p>
+      </div>
+
+      <article class="coach">
+        <p class="coach-bgname" aria-hidden="true">SUNGHWA SUNGHWA SUNGHWA</p>
+        <figure class="coach-photo"><span class="coach-slash" aria-hidden="true"></span><img src="assets/img/trainer-ceo.webp" alt="대표 트레이너 보디빌딩 포즈 포스터" loading="lazy"></figure>
+        <div class="coach-text">
+          <p class="coach-role">VIVAGYM 대표</p>
+          <h3 class="coach-name">SUNGHWA</h3>
+          <p class="coach-stat"><b data-count="9">9</b><span>대회·수상 기록</span></p>
+          <ul class="coach-list"><li>2022 전국체전 보디빌딩 −70kg 3위</li><li>2021 Mr.대구시장배 전체급 그랑프리</li><li>2021·2019 Mr.대구시장배 −75kg 1위</li><li>생활체육지도사 2급 · 대구과학기술고 보디빌딩부 코치</li></ul>
+          <details><summary>수상 전체</summary><ul>
+            <li>2022 전국체전 보디빌딩 −70kg 3위</li><li>2021 Mr.대구시장배 보디빌딩대회 전체급 그랑프리</li><li>2021 Mr.대구시장배 보디빌딩대회 −75kg 1위</li><li>2019 Mr.대구시장배 보디빌딩대회 −75kg 1위</li><li>2018 Mr.대구시장배 보디빌딩대회 −70kg 1위</li><li>2017 Mr.대구시장배 보디빌딩대회 −70kg 2위</li><li>2016 Mr.대구시장배 보디빌딩대회 −70kg 2위</li><li>2014 Mr.대구시장배 보디빌딩대회 −65kg 1위</li><li>2015 대구시 최우수 선수상</li>
+          </ul></details>
+        </div>
+      </article>
+
+      <article class="coach">
+        <p class="coach-bgname" aria-hidden="true">SEHYEON SEHYEON SEHYEON</p>
+        <figure class="coach-photo"><span class="coach-slash" aria-hidden="true"></span><img src="assets/img/trainer-sehyeon.webp" alt="세현 트레이너 포스터" loading="lazy"></figure>
+        <div class="coach-text">
+          <p class="coach-role">트레이너 · 세현</p>
+          <h3 class="coach-name">SEHYEON</h3>
+          <p class="coach-stat"><b data-count="8">8</b><span>대회 기록</span></p>
+          <ul class="coach-list"><li>2018 Ms.대구 비키니 통합체급 그랑프리</li><li>2020 NABBA GP 비키니·클래식모델 TOP6</li><li>대한보디빌딩협회 2급 심판</li><li>여성 PT · 산전·산후 · 전자책 『여성 다이어트와 호르몬』</li></ul>
+          <a class="cover-link" href="https://vivagym-daesin-sehyeon.netlify.app" target="_blank" rel="noopener">개인 페이지</a>
+        </div>
+      </article>
+
+      <article class="coach">
+        <p class="coach-bgname" aria-hidden="true">WONJUN WONJUN WONJUN</p>
+        <figure class="coach-photo"><span class="coach-slash" aria-hidden="true"></span>
+          <div class="cover-built"><img src="assets/img/trainer-wonjun.webp" alt="이원준 트레이너 흑백 프로필" loading="lazy"><p class="cb-kicker">VIVAGYM Personal trainer</p><p class="cb-name">WonJun</p></div>
+        </figure>
+        <div class="coach-text">
+          <p class="coach-role">트레이너 · 이원준</p>
+          <h3 class="coach-name">WONJUN</h3>
+          <p class="coach-stat"><b data-count="5">5</b><span>대회 기록</span></p>
+          <ul class="coach-list"><li>ICN 스포츠모델 1등 PRO</li><li>머슬매니아 1등</li><li>미스터대구 스포츠모델 2등 · 피지크 2등</li><li>다이어트 · 체형교정 · 대회 준비 · 유아·노인 지도</li></ul>
+          <a class="cover-link" href="https://vivagym-wonjun.netlify.app" target="_blank" rel="noopener">개인 페이지</a>
+        </div>
+      </article>
+
+      <div class="coach coach--all">
+        <p class="coach-bgname" aria-hidden="true">VIVA GYM VIVA GYM VIVA GYM</p>
+        <div class="trio" aria-hidden="true">
+          <img src="assets/img/trainer-sehyeon.webp" alt="" loading="lazy">
+          <img src="assets/img/trainer-ceo.webp" alt="" loading="lazy">
+          <div class="cover-built"><img src="assets/img/trainer-wonjun.webp" alt="" loading="lazy"><p class="cb-kicker">VIVAGYM Personal trainer</p><p class="cb-name">WonJun</p></div>
+        </div>
+        <div class="trio-text">
+          <p class="coach-role">대표 SUNGHWA · 세현 · 이원준</p>
+          <p class="coach-name">ONE TEAM</p>
+          <p class="sec-lead">세 명의 코치가 당신의 기준을 함께 세웁니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" class="slot-sec">
+    <h2 class="sec-title">PROGRAMS</h2>
+    <div class="slot-box">프로그램 카드가 들어갈 자리 — 다이어트 · 체형교정 · 대회 준비 · 여성 PT · 산전·산후 …</div>
+  </section>
+
+  <section id="pass" class="slot-sec">
+    <h2 class="sec-title">MEMBERSHIP</h2>
+    <div class="slot-box">이용권 가격표 · 이벤트 마감 카운트다운이 들어갈 자리</div>
+  </section>
+
+  <section id="visit" class="visit">
+    <p class="visit-big">SET YOUR<br>STANDARD.<span class="visit-ko">운동의 기준을 세우다</span></p>
+    <div class="visit-info">
+      <p><b>비바짐 대신점</b></p>
+      <p>대구 중구 달구벌대로 1955, 대신센트럴자이 상가 B1</p>
+      <p><a href="tel:0534237890">053-423-7890</a></p>
+      <div class="visit-btns">
+        <a class="btn-red" href="tel:0534237890">전화 상담</a>
+        <a class="btn-gold" href="https://m.place.naver.com/place/1342345545/ticket?entry=pll" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn-gold" href="https://pf.kakao.com/_nQxeDb" target="_blank" rel="noopener">카카오톡 상담</a>
+        <a class="btn-gold" href="https://www.instagram.com/vivagym_/" target="_blank" rel="noopener">인스타그램</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<nav class="dock" aria-label="빠른 상담">
+  <a href="tel:0534237890">전화</a>
+  <a href="https://m.place.naver.com/place/1342345545/ticket?entry=pll" target="_blank" rel="noopener">예약</a>
+  <a class="dock-main" href="#visit">상담 신청</a>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/js/main.js?v=26"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="assets/js/tour.js?v=77"></script>
+</body>
+</html>
