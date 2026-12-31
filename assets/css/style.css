@@ -36,7 +36,7 @@ a{color:inherit;text-decoration:none}
 .menu[hidden]{display:none}
 .menu-list{list-style:none;margin:0 0 0 auto;padding:0;display:grid;justify-items:end;gap:clamp(4px,1.1vh,12px)}   /* right-aligned (Cliff) */
 .menu-list a{display:flex;align-items:baseline;gap:18px;padding:4px 0;color:var(--text);position:relative;width:max-content;max-width:100%}
-.menu-list b{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.4vw,60px);line-height:1;letter-spacing:.01em;transition:color .25s}
+.menu-list b{font-family:"Barlow Semi Condensed","IBM Plex Sans KR",sans-serif;font-weight:700;font-size:clamp(30px,4.4vw,60px);line-height:1;letter-spacing:.01em;transition:color .25s}
 .menu-list small{font-size:14px;color:var(--muted)}
 .menu-list a::after{content:"";position:absolute;left:0;bottom:2px;height:3px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.7,0,.2,1)}
 .menu-list a:hover b,.menu-list a:focus-visible b{color:var(--gold-hi)}
@@ -60,7 +60,7 @@ body.menu-open{overflow:hidden}
 .ht-line{display:block}
 .ht-line:last-child{padding-left:.42em;color:var(--cream)}
 .hero-sub{margin-top:18px;font-family:var(--display);font-size:clamp(18px,2vw,26px);font-weight:800;letter-spacing:.16em;color:var(--text)}
-.hero-place{color:var(--muted);font-size:14px;margin-top:4px}
+.hero-place{color:var(--muted);font-size:clamp(16px,1.25vw,21px);font-weight:500;margin-top:6px}
 .scroll-cue{position:absolute;right:var(--gutter);bottom:5vh;font-size:12px;letter-spacing:.2em;color:var(--muted);display:flex;align-items:center;gap:10px}
 .scroll-cue span{width:1px;height:42px;background:var(--gold);transform-origin:top;animation:cue 1.6s infinite}
 @keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
@@ -103,8 +103,17 @@ body.gl .tour{display:block;position:relative;height:1400vh;z-index:1}
 body.gl .hero,body.gl .run{display:none}
 main>section:not(.tour){position:relative;z-index:1;background:var(--ink)}
 .round::before{content:"";position:absolute;inset:-20vh -30vw -12vh -10vw;z-index:-1;background:radial-gradient(ellipse at 20% 70%,rgba(255,255,255,.82),transparent 65%);pointer-events:none}
-.round{position:fixed;left:var(--gutter);bottom:12vh;max-width:min(92vw,720px);opacity:0;transform:translateY(40px);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:2}
-.round.on{opacity:1;transform:none;pointer-events:auto}
+/* smoothness (12/31, measured with _확인도구/jank.cjs): a caption that is switched on must not make the browser draw a new piece of the page, because that drawing waits
+   behind the 3D and froze the walk for about 0.25 s each time. So every caption is its own piece from the start (will-change), is drawn once while the page opens
+   (round-warm: 6 s at 0.1% opacity, which an 8-bit screen rounds to nothing; the browser keeps that drawing) and nothing but opacity and position changes when it comes on.
+   Hidden captions are at a true 0 afterwards: left at 0.1% all ten were blended every frame and the reflections were switched off to pay for it. */
+@keyframes round-warm{from{--round-rest:.001}to{--round-rest:.001}}
+body.gl .tour{animation:round-warm 6s}
+.round{position:fixed;left:var(--gutter);bottom:12vh;max-width:min(92vw,720px);opacity:var(--round-rest,0);transform:translateY(40px);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);will-change:opacity,transform;pointer-events:none;z-index:2}
+.round.on{opacity:1;transform:none}
+.round--end .btn-red{pointer-events:auto}   /* pressable for the browser the whole time: switching that on with the caption made it draw the caption again (the last hitch). tour.js lets a press count only while the caption is up */
+.round--end:not(.on) .btn-red{cursor:default}
+.round--end:not(.on) .btn-red:hover{background:var(--red)}
 .round--hero{bottom:10vh;max-width:none}
 .r-n{display:block;font-family:var(--display);font-weight:900;font-size:clamp(120px,18vw,300px);line-height:.78;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:2.5px var(--gold);filter:drop-shadow(0 4px 18px rgba(0,0,0,.5));margin:0 0 -.1em -.04em}
 .r-h{font-family:var(--head);font-weight:700;font-size:clamp(36px,4.4vw,68px);line-height:.95;letter-spacing:.03em;color:#15120e;text-shadow:0 1px 18px rgba(255,255,255,.8)}
@@ -118,6 +127,9 @@ main>section:not(.tour){position:relative;z-index:1;background:var(--ink)}
 .r-h--tan::after{display:none}
 .r-h em{font-style:normal;color:var(--red)}
 .r-s{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--gold-hi);margin-top:12px;font-size:clamp(14px,1.25vw,17px);text-shadow:0 1px 12px rgba(255,255,255,.8)}
+/* Korean line under each place caption (Cliff 12/31) */
+.r-k{font-family:var(--body);font-weight:600;font-size:clamp(16px,1.35vw,21px);letter-spacing:.02em;color:#2b251e;margin-top:12px;text-shadow:0 1px 12px rgba(255,255,255,.9)}
+.r-s+.r-k{margin-top:4px}
 .round .btn-red{margin-top:24px}
 .slot-tag--tour{position:sticky;display:inline-block;top:76px;margin-left:var(--gutter)}
 
@@ -125,6 +137,8 @@ main>section:not(.tour){position:relative;z-index:1;background:var(--ink)}
 .trainers,.slot-sec,.visit{padding:clamp(80px,12vw,160px) var(--gutter)}
 .sec-title{font-family:var(--display);font-weight:900;color:var(--gold);font-size:clamp(44px,8vw,120px);line-height:.95}
 .sec-lead{color:var(--muted);margin-top:14px;font-size:17px;max-width:32em}
+.sec-lead span{display:block;color:var(--cream);font-weight:500}
+.sec-title .visit-ko{font-size:max(.32em,18px)}   /* phones: the Korean line under a section title stays readable */
 .covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,36px);margin-top:56px}
 .cover{background:var(--ink-2);border:1px solid rgba(201,166,107,.25)}
 .cover>img,.cover-built{aspect-ratio:849/1200;width:100%;object-fit:cover;object-position:top}
@@ -179,8 +193,6 @@ summary{cursor:pointer;color:var(--gold);min-height:44px;display:flex;align-item
   .coach{flex-basis:auto;min-height:100svh;width:100%}
 }
 
-/* slots */
-.slot-box{margin-top:40px;border:1.5px dashed var(--gold);color:var(--muted);padding:56px 24px;text-align:center}
 
 /* visit */
 .visit{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;border-top:1px solid rgba(201,166,107,.25)}
@@ -232,7 +244,9 @@ body.gl .hero-title{font-weight:600;letter-spacing:.07em;line-height:.86;backgro
 body.gl .ht-line:last-child{color:transparent;padding-left:.5em}
 body.gl .round--hero::after{content:"";position:absolute;inset:-14vh -12vw -10vh -8vw;z-index:-1;background:radial-gradient(ellipse at 30% 60%,rgba(255,255,255,.75),transparent 62%);pointer-events:none}
 body.gl .hero-sub{color:#15120e}
-body.gl .hero-place{color:#4d4740}
+body.gl .hero-place{color:#2b251e}
+/* wide screens: tagline + address sit in the empty bottom-right, same baseline as before (Cliff 12/31) */
+@media (min-width:821px){body.gl .round--hero{right:var(--gutter)}body.gl .round--hero .hero-sub,body.gl .round--hero .hero-place{text-align:right}.hero-place{font-size:clamp(19px,1.5vw,25px)}}
 body.gl .round--hero::before{display:none}
 
 .visit-ko{display:block;margin-top:.5em;font-family:var(--body);font-weight:600;font-size:.32em;letter-spacing:.02em;color:var(--gold)}
