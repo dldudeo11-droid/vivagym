@@ -19,7 +19,7 @@
 <style>
 :root{--ink:#ffffff;--gold:#a8823f;--gold-hi:#7d5f2c;--cream:#16130f;--red:#d7261e;--line:rgba(20,20,20,.14)}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;background:var(--ink);color:var(--cream);font-family:"IBM Plex Sans KR","Pretendard Variable",system-ui,sans-serif;overflow:hidden}
+html,body{height:100%;background:var(--ink);color:var(--cream);font-family:"IBM Plex Sans KR","Pretendard Variable",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .top{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px 28px;z-index:5;pointer-events:none;background:linear-gradient(var(--ink),rgba(255,255,255,0))}
 .top a{pointer-events:auto;color:var(--gold-hi);text-decoration:none}
@@ -32,8 +32,11 @@ html,body{height:100%;background:var(--ink);color:var(--cream);font-family:"IBM 
 .title p{font-size:15px;line-height:1.6;color:#4d4740}
 .title p b{color:var(--gold-hi)}
 .pins{position:fixed;inset:0;z-index:3;pointer-events:none}
-.pin{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font:700 12px/26px Pretendard,sans-serif;text-align:center;cursor:pointer;pointer-events:auto;box-shadow:0 4px 14px rgba(0,0,0,.55),0 0 0 0 rgba(215,38,30,.6);transition:transform .18s,background .18s;animation:pulse 2.4s infinite}
-.pin:hover,.pin:focus-visible,.pin.on{transform:scale(1.25);background:var(--gold);color:var(--ink);outline:none;animation:none}
+.pin{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font:700 12px/26px Pretendard,sans-serif;text-align:center;cursor:pointer;pointer-events:auto;box-shadow:0 4px 14px rgba(0,0,0,.55),0 0 0 0 rgba(215,38,30,.6);transition:transform .18s,background .18s;animation:pulse 2.4s infinite;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.pin::after{content:"";position:absolute;inset:-9px;border-radius:50%}   /* the press area is 44px and more, whatever size the dot is drawn */
+.pin:focus-visible,.pin.on{transform:scale(1.25);background:var(--gold);color:var(--ink);outline:none;animation:none}
+@media (hover:hover) and (pointer:fine){.pin:hover{transform:scale(1.25);background:var(--gold);color:var(--ink);animation:none}}   /* a finger has no hover: there it used to stay stuck on the last dot pressed */
+.pin:active{transform:scale(1.12)}
 .pin[hidden]{display:none}
 @keyframes pulse{70%{box-shadow:0 4px 14px rgba(0,0,0,.55),0 0 0 12px rgba(215,38,30,0)}100%{box-shadow:0 4px 14px rgba(0,0,0,.55),0 0 0 0 rgba(215,38,30,0)}}
 .zone{position:absolute;left:0;top:0;transform:translate(-50%,-50%);color:#15120e!important;text-shadow:0 1px 6px rgba(255,255,255,.9)!important;font:700 11px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.22em;color:rgba(255,255,255,.9);text-shadow:0 1px 6px rgba(0,0,0,.9);white-space:nowrap;pointer-events:none}
@@ -48,21 +51,27 @@ html,body{height:100%;background:var(--ink);color:var(--cream);font-family:"IBM 
 .card .tx{font-size:15px;color:#16130f}
 .card .x{display:none}
 .hint{position:fixed;right:28px;bottom:28px;z-index:4;font-size:13px;color:#6d665c;text-align:right;line-height:1.7;pointer-events:none}
+.hint .t{display:none}
 .hint i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #fff;vertical-align:-1px;margin-right:6px}
 .loading{position:fixed;inset:0;display:grid;place-items:center;z-index:9;background:#fff;font:700 14px "Barlow Semi Condensed",Impact,sans-serif;letter-spacing:.3em;color:var(--gold);transition:opacity .5s}
 .loading.done{opacity:0;pointer-events:none}
 @media (max-width:820px){
+  /* phone (12/31, measured with _확인도구/plan_phone.cjs): the heading took the top quarter of the screen, and the photo card, invisible but still there after the first photo, swallowed every touch on the lower half */
   .top{padding:14px 16px}.logo{font-size:18px}
-  .title{left:0;right:0;bottom:auto;top:0;max-width:none;padding:64px 16px 26px;background:linear-gradient(var(--ink) 75%,rgba(255,255,255,0))}
-  .title h1{font-size:28px;margin:6px 0 6px}.title h1 br{display:none}
-  .title p{font-size:12.5px}
-  .hint{display:none}
-  .pin{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:11px;line-height:22px}
-  .zone{font-size:9px;letter-spacing:.14em}
-  .card,.card.portrait{left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;pointer-events:auto}
-  .card img{max-height:52vh}
-  .card.portrait img{aspect-ratio:auto;object-fit:contain}
-  .card .x{display:block;position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px}
+  .title{left:0;right:0;bottom:auto;top:0;max-width:none;padding:66px 16px 20px;background:linear-gradient(var(--ink) 62%,rgba(255,255,255,0))}
+  .title .k{font-size:11px}
+  .title h1{font-size:24px;margin:5px 0 0}.title h1 br{display:none}
+  .title p:not(.k){display:none}   /* how to use it is said in the bar at the bottom, in words for fingers */
+  .hint{display:block;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font-size:12.5px;line-height:1.5;color:#3d3832;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:14px;padding:9px 12px;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:opacity .2s}
+  .hint .m{display:none}.hint .t{display:inline}
+  body:has(.card.show) .hint,body.used .hint{opacity:0}   /* read once: it leaves at the first touch, so it never sits on the dots at the bottom */
+  .pin{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:12px;line-height:26px}
+  .zone{font-size:11px;letter-spacing:.12em}
+  .card,.card.portrait{left:12px!important;right:12px;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto}
+  .card.show{pointer-events:auto}   /* only while it shows: hidden, it lets the map and the dots under it be touched */
+  .card.portrait{left:auto!important;width:min(60vw,236px)}   /* an upright photo: a narrow card on the right, so the map beside it stays in view */
+  .card .cap{padding:10px 14px 12px;gap:10px}.card .tx{font-size:14px}
+  .card .x{display:block;position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px;touch-action:manipulation}
 }
 </style>
 </head>
@@ -76,7 +85,7 @@ html,body{height:100%;background:var(--ink);color:var(--cream);font-family:"IBM 
   <p>Built from the real floor plan. Hover a <b>red dot</b> to see the <b>photo</b> taken right there.</p>
   <p>실제 도면으로 만든 3D 시설 지도입니다. <b>빨간 점</b>에 마우스를 올리거나 누르면 그 자리에서 찍은 <b>사진</b>이 보입니다.</p>
 </div>
-<p class="hint"><i></i>23 photos · drag to rotate · scroll to zoom</p>
+<p class="hint"><i></i><span class="m">23 photos · drag to rotate · scroll to zoom</span><span class="t"><b>빨간 점</b>을 누르면 그 자리에서 찍은 사진이 보입니다<br>한 손가락으로 이동 · 두 손가락으로 확대·회전</span></p>
 <div class="card" id="card" role="dialog" aria-live="polite">
   <img alt="" id="cardImg">
   <div class="cap"><span class="no" id="cardNo"></span><span><span class="zn" id="cardZn"></span><br><span class="tx" id="cardTx"></span></span></div>
@@ -84,6 +93,6 @@ html,body{height:100%;background:var(--ink);color:var(--cream);font-family:"IBM 
 </div>
 <div class="loading" id="loading">VIVA GYM</div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="assets/js/plan.js?v=38"></script>
+<script type="module" src="assets/js/plan.js?v=39"></script>
 </body>
 </html>
