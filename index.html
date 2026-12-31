@@ -16,10 +16,17 @@
 <meta property="og:description" content="대구 중구 대신센트럴자이 B1 비바짐 대신점. 머신존·프리웨이트·스트레칭룸·태닝룸.">
 <meta property="og:url" content="https://vivagym.co.kr/">
 <meta property="og:image" content="https://vivagym.co.kr/assets/img/og.jpg">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script><!-- must come before the first module download starts, so it sits above the list below -->
+<script>/* the 3D tour's files start downloading at once, side by side (they used to wait for each other in a chain). Same files, same versions as tour.js and gym.js ask for: when one of those changes, change it here too */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)(function(){var T="https://cdn.jsdelivr.net/npm/three@0.170.0/",J=T+"examples/jsm/",P=J+"postprocessing/",D=J+"libs/draco/gltf/",
+add=function(rel,href,as,low){var l=document.createElement("link");l.rel=rel;l.href=href;if(as){l.as=as;l.crossOrigin="anonymous"}if(low)l.fetchPriority="low";document.head.appendChild(l)};
+[T+"build/three.module.js","assets/js/gym.js?v=36",P+"EffectComposer.js",P+"RenderPass.js",P+"UnrealBloomPass.js",P+"OutputPass.js",P+"Pass.js",P+"ShaderPass.js",P+"MaskPass.js",J+"shaders/CopyShader.js",J+"shaders/OutputShader.js",J+"shaders/LuminosityHighPassShader.js",J+"environments/RoomEnvironment.js",J+"geometries/RoundedBoxGeometry.js",J+"loaders/GLTFLoader.js",J+"loaders/DRACOLoader.js",J+"utils/BufferGeometryUtils.js"].forEach(function(u){add("modulepreload",u)});
+["assets/data/walls.json","assets/models/light.json?v=4",D+"draco_wasm_wrapper.js",D+"draco_decoder.wasm"].forEach(function(u){add("preload",u,"fetch")});
+add("preload","assets/models/kit.json?v=8","fetch",1);add("preload","assets/models/light.png?v=4","image")})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=47">
+<link rel="stylesheet" href="assets/css/style.css?v=52">
 </head>
 <body>
 <script>try{if(document.createElement("canvas").getContext("webgl2"))document.body.classList.add("gl")}catch(e){}</script><!-- before first paint: the photo hero is never fetched when the 3D tour will run -->
@@ -31,9 +38,9 @@
 <header class="top">
   <a href="#hero" class="top-logo" aria-label="VIVA GYM 홈"><img src="assets/img/logo-gold.webp" alt="VIVA GYM" width="284" height="401"></a>
   <nav class="top-nav">
-    <a href="floorplan.html">FACILITY</a><a href="coaches.html">COACHES</a><a href="#programs">PROGRAM</a><a href="#visit">LOCATION</a>
+    <a href="floorplan.html">시설소개</a><a href="coaches.html">코치진</a><a href="#programs">프로그램</a><a href="#visit">위치</a>
   </nav>
-  <a class="btn-red top-cta" href="#visit">CONTACT</a>
+  <a class="btn-red top-cta" href="#visit">문의</a>
   <div class="top-sns">
     <a href="https://pf.kakao.com/_nQxeDb" target="_blank" rel="noopener" aria-label="카카오톡 채널 상담"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c-4.7 0-8.5 2.9-8.5 6.6 0 2.4 1.6 4.5 4 5.6l-.8 3.1 3.5-2.2c.6.1 1.2.1 1.8.1 4.7 0 8.5-2.9 8.5-6.6S16.7 4.5 12 4.5z"/></svg></a>
     <a href="https://www.instagram.com/vivagym_/" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.3" cy="6.7" r="1"/></svg></a>
@@ -43,11 +50,11 @@
 
 <nav id="menu" class="menu" aria-label="전체 메뉴" hidden>
   <ul class="menu-list">
-    <li><a href="floorplan.html"><b>FACILITY</b></a></li>
-    <li><a href="coaches.html"><b>COACHES</b></a></li>
-    <li><a href="#programs"><b>PT CLASS</b></a></li>
-    <li><a href="#pass"><b>MEMBERSHIP</b></a></li>
-    <li><a href="#visit"><b>LOCATION</b></a></li>
+    <li><a href="floorplan.html"><b>시설소개</b></a></li>
+    <li><a href="coaches.html"><b>코치진</b></a></li>
+    <li><a href="#programs"><b>프로그램</b></a></li>
+    <li><a href="#pass"><b>회원권</b></a></li>
+    <li><a href="#visit"><b>위치</b></a></li>
   </ul>
   <p class="menu-foot"><a href="https://pf.kakao.com/_nQxeDb" target="_blank" rel="noopener">KAKAOTALK</a><a href="https://www.instagram.com/vivagym_/" target="_blank" rel="noopener">INSTAGRAM</a><a href="tel:0534237890">053-423-7890</a><span>대구 중구 달구벌대로 1955</span></p>
 </nav>
@@ -57,25 +64,24 @@
 
 <main>
   <section id="tour" class="tour" aria-label="비바짐 3D 둘러보기">
-    <div class="round round--hero" data-t="0,0.12">
+    <div class="round round--hero on" data-t="0,0.12"><!-- on from the first paint: the name and the address are readable while the 3D behind them is still being prepared (it used to be a blank page until then) -->
       <h1 class="hero-title"><span class="ht-line">VIVA</span><span class="ht-line">GYM</span></h1>
       <p class="hero-sub">THE STANDARD OF TRAINING</p>
       <p class="hero-place">대구 중구 달구벌대로 1955 · 대신센트럴자이 상가 B1</p>
     </div>
-    <div class="round" data-g="door" data-t="0,0"><p class="r-h">GATE</p><p class="r-s">Daesin Central Xi · B1</p></div>
-    <div class="round" data-g="corridor" data-t="0,0"><p class="r-h">GLASS WAY</p></div>
-    <div class="round" data-g="tanning" data-t="0,0"><p class="r-h r-h--tan"><svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="16"/><g><path d="M50 8v14M50 78v14M8 50h14M78 50h14M20 20l10 10M70 70l10 10M80 20L70 30M30 70L20 80"/></g></svg><span>TANNING'S<em>COOL</em></span></p><p class="r-s">InBody · Consult</p></div>
-    <div class="round" data-g="stretch" data-t="0,0"><p class="r-h">P.T. ROOM</p></div>
-    <div class="round" data-g="machine" data-t="0,0"><p class="r-h">MACHINE ROOM</p></div>
-    <div class="round" data-g="cardio" data-t="0,0"><p class="r-h">TREADMILL</p></div>
-    <div class="round" data-g="free" data-t="0,0"><p class="r-h">RACK · DUMBBELL</p></div>
-    <div class="round" data-g="shower" data-t="0,0"><p class="r-h">LOCKER · SHOWER</p></div>
-    <div class="round round--end" data-t="0.955,1.01"><p class="r-h">SET YOUR<br>STANDARD</p><a class="btn-red" href="coaches.html">MEET THE COACHES</a></div>
+    <div class="round" data-g="door" data-t="0,0"><p class="r-h">GATE</p><p class="r-s">Daesin Central Xi · B1</p><p class="r-k">입구 · 대신센트럴자이 상가 B1</p></div>
+    <div class="round" data-g="corridor" data-t="0,0"><p class="r-h">GLASS WAY</p><p class="r-k">유리 복도</p></div>
+    <div class="round" data-g="tanning" data-t="0,0"><p class="r-h r-h--tan"><svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="16"/><g><path d="M50 8v14M50 78v14M8 50h14M78 50h14M20 20l10 10M70 70l10 10M80 20L70 30M30 70L20 80"/></g></svg><span>TANNING'S<em>COOL</em></span></p><p class="r-s">InBody · Consult</p><p class="r-k">태닝룸 · 인바디 · 상담</p></div>
+    <div class="round" data-g="stretch" data-t="0,0"><p class="r-h">P.T. ROOM</p><p class="r-k">PT · 스트레칭룸</p></div>
+    <div class="round" data-g="machine" data-t="0,0"><p class="r-h">MACHINE ROOM</p><p class="r-k">머신존</p></div>
+    <div class="round" data-g="cardio" data-t="0,0"><p class="r-h">TREADMILL</p><p class="r-k">유산소 · 러닝머신</p></div>
+    <div class="round" data-g="free" data-t="0,0"><p class="r-h">RACK · DUMBBELL</p><p class="r-k">프리웨이트 · 덤벨존</p></div>
+    <div class="round" data-g="shower" data-t="0,0"><p class="r-h">LOCKER · SHOWER</p><p class="r-k">락커 · 샤워실</p></div>
+    <div class="round round--end" data-t="0.955,1.01"><p class="r-h">SET YOUR<br>STANDARD</p><p class="r-k">운동의 기준을 세우다</p><a class="btn-red" href="coaches.html">MEET THE COACHES</a></div>
   </section>
 
   <section id="hero" class="hero">
     <div class="hero-media"><img src="assets/img/hero.webp" alt="비바짐 대신점 프리웨이트존과 머신존 전경" loading="lazy"></div>
-    <span class="slot-tag">힉스필드 실사 단면도 영상 자리 · 지금은 매장 사진</span>
     <div class="hero-copy">
       <h1 class="hero-title"><span class="ht-line">VIVA</span><span class="ht-line">GYM</span></h1>
       <p class="hero-sub">운동의 기준을 세우다.</p>
@@ -123,7 +129,6 @@
         </g>
         <circle class="mm-dot" cx="330" cy="200" r="18"/>
       </svg>
-      <span class="slot-tag slot-tag--run">구역 이어달리기 영상 자리 · 지금은 사진</span>
     </div>
   </section>
 
@@ -131,8 +136,8 @@
     <div class="coaches-track">
       <div class="coach coach--intro">
         <p class="coach-bgname" aria-hidden="true">COACHES COACHES COACHES</p>
-        <h2 class="sec-title">THE<br>COACHES</h2>
-        <p class="sec-lead">Coached by athletes who proved it on stage.</p>
+        <h2 class="sec-title">THE<br>COACHES<span class="visit-ko">코치진</span></h2>
+        <p class="sec-lead">Coached by athletes who proved it on stage.<span>무대 위에서 몸을 증명한 코치가 직접 지도합니다</span></p>
       </div>
 
       <article class="coach">
@@ -192,13 +197,11 @@
   </section>
 
   <section id="programs" class="slot-sec">
-    <h2 class="sec-title">PROGRAMS</h2>
-    <div class="slot-box">프로그램 카드가 들어갈 자리 — 다이어트 · 체형교정 · 대회 준비 · 여성 PT · 산전·산후 …</div>
+    <h2 class="sec-title">PROGRAMS<span class="visit-ko">프로그램</span></h2>
   </section>
 
   <section id="pass" class="slot-sec">
-    <h2 class="sec-title">MEMBERSHIP</h2>
-    <div class="slot-box">이용권 가격표 · 이벤트 마감 카운트다운이 들어갈 자리</div>
+    <h2 class="sec-title">MEMBERSHIP<span class="visit-ko">회원권</span></h2>
   </section>
 
   <section id="visit" class="visit">
@@ -226,8 +229,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="assets/js/main.js?v=26"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="assets/js/tour.js?v=77"></script>
+<script src="assets/js/main.js?v=27"></script>
+<script type="module" src="assets/js/tour.js?v=78"></script>
 </body>
 </html>
