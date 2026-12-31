@@ -31,8 +31,9 @@ function fit() {
   controls.target.set(mobile ? 15 : 21, 0, 6);
   camera.position.copy(controls.target).addScaledVector(VIEW, Math.max(half / Math.tan(hFov / 2), 24) * 1.05);
 }
-canvas.addEventListener("pointerdown", () => (touched = true)); canvas.addEventListener("wheel", () => (touched = true), { passive: true });
+canvas.addEventListener("pointerdown", () => (touched = true)); addEventListener("pointerdown", () => document.body.classList.add("used"), { once: true });   // the phone's how-to bar leaves at the first touch canvas.addEventListener("wheel", () => (touched = true), { passive: true });
 Object.assign(controls, { enableDamping: true, dampingFactor: 0.08, maxPolarAngle: 1.3, minDistance: 6, maxDistance: 110, screenSpacePanning: false });
+controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };   // fingers use it like a map: one moves it, two zoom and turn it (the mouse is unchanged). One finger used to spin the whole floor
 
 const NIGHT = !location.search.includes("day");     // ?day = plain bright look
 if (NIGHT) { hemi.intensity = 0.65; sun.intensity = 0.9; scene.environmentIntensity = 0.2; }
@@ -69,11 +70,11 @@ function open(it) {
   img.src = `assets/img/st-${String(it.no).padStart(2, "0")}.webp`; img.alt = `${it.zone} — ${it.caption} (real photo)`;
   document.getElementById("cardNo").textContent = String(it.no).padStart(2, "0");
   document.getElementById("cardZn").textContent = it.zone; document.getElementById("cardTx").textContent = it.caption;
-  card.classList.toggle("portrait", !!it.portrait); card.classList.add("show"); placeCard(); dirty = true;
+  card.classList.toggle("portrait", !!it.portrait); card.classList.add("show"); placeCard(); reveal(); dirty = true;
 }
 function close() { if (!current) return; current.fan.visible = false; current.el.classList.remove("on"); current = null; card.classList.remove("show"); dirty = true; }
 document.getElementById("cardX").addEventListener("click", close);
-canvas.addEventListener("pointerdown", () => mobile && close());
+canvas.addEventListener("pointerdown", () => { slide.set(0, 0, 0); if (mobile) close(); });
 addEventListener("keydown", (e) => e.key === "Escape" && close());
 
 function placeCard() {
@@ -83,7 +84,18 @@ function placeCard() {
   if (x + w > innerWidth - 12) x = r.left - gap - w;
   card.style.left = Math.max(12, x) + "px"; card.style.top = Math.min(Math.max(12, y), innerHeight - h - 12) + "px";
 }
-img.addEventListener("load", placeCard);
+img.addEventListener("load", () => { placeCard(); reveal(); });
+// phone: the photo card lies over the lower part of the map, so the dot just pressed is slid up into the part that stays in view
+const ray = new THREE.Raycaster(), eyeLevel = new THREE.Plane(new THREE.Vector3(0, 1, 0), -1.6), hit = new THREE.Vector3(), slide = new THREE.Vector3(), ndc = new THREE.Vector2();
+function reveal() {
+  if (!current || !mobile) return;
+  v.copy(current.p).project(camera);
+  const x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight, top = document.querySelector(".title").getBoundingClientRect().bottom + 24, free = innerHeight - card.offsetHeight - 60;
+  const tx = Math.min(Math.max(x, 36), innerWidth - 36), ty = Math.min(Math.max(y, top), Math.max(free, top));
+  if (Math.abs(tx - x) < 2 && Math.abs(ty - y) < 2) return;
+  ray.setFromCamera(ndc.set(tx / innerWidth * 2 - 1, 1 - ty / innerHeight * 2), camera);
+  if (ray.ray.intersectPlane(eyeLevel, hit)) slide.copy(current.p).sub(hit);
+}
 
 // ---------- render only when something changed ----------
 const v = new THREE.Vector3();
@@ -97,7 +109,7 @@ function project(el, p) {
 function spread() {
   const pts = items.filter((it) => !it.el.hidden).map((it) => { v.copy(it.p).project(camera); return { it, x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight }; });
   for (let k = 0; k < 4; k++) for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-    const a = pts[i], b = pts[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, min = 32;
+    const a = pts[i], b = pts[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, min = mobile ? 40 : 32;   // phone: a fingertip apart
     if (d < min) { const push = (min - d) / 2, ux = dx / d, uy = dy / d; a.x -= ux * push; a.y -= uy * push; b.x += ux * push; b.y += uy * push; }
   }
   for (const q of pts) q.it.el.style.transform = `translate(${q.x}px,${q.y}px)`;
@@ -110,6 +122,7 @@ function resize() {
 }
 addEventListener("resize", resize); resize();
 renderer.setAnimationLoop(() => {
+  if (slide.lengthSq() > 1e-4) { const step = hit.copy(slide).multiplyScalar(0.22); camera.position.add(step); controls.target.add(step); slide.sub(step); dirty = true; }
   controls.update();
   if (!dirty) return; dirty = false;
   renderer.render(scene, camera);
