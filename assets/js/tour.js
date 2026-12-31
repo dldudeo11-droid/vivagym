@@ -134,6 +134,18 @@ function glassDoor(x) {
 }
 const doorL = glassDoor(DX - 0.35), doorR = glassDoor(DX + 0.35);
 renderer.shadowMap.needsUpdate = true;
+// the surface programs are prepared before anything is drawn with them: many at once and off the page's own thread (KHR_parallel_shader_compile),
+// instead of one after another inside the first draw. Same programs, same picture: a first visit only waits a few seconds less. (12/31)
+const prepRT = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });   // same kind of target as the reflection captures and the composer, so the same programs are built
+const prepare = async () => { const was = renderer.getRenderTarget(); renderer.setRenderTarget(prepRT);
+  try {
+    const list = []; scene.traverse((o) => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) list.push(o); });
+    let t = performance.now();                           // writing the programs out is the page's own work (about a second in one go): done in slices of 10 ms, so the opening letters keep moving
+    for (const o of list) { renderer.compile(o, camera, scene); if (performance.now() - t > 10) { await (globalThis.scheduler?.yield ? scheduler.yield() : new Promise((r) => setTimeout(r))); t = performance.now(); } }
+    await Promise.race([renderer.compileAsync(scene, camera), new Promise((r) => setTimeout(r, 8000))]);   // never waits for ever: after 8 s the store is drawn the old way (programs built while it is drawn)
+  } catch (e) {}
+  renderer.setRenderTarget(was); };
+await prepare();
 // mirrors: one reflection of the hall captured from its middle (cheap, reads as a mirror instead of grey metal)
 const hallEnv = (() => { const rt = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType }), cube = new THREE.CubeCamera(0.1, 80, rt);
   cube.position.set(9.5, 1.6, 6.5); scene.add(cube); mirrors.forEach((m) => (m.visible = false)); cube.update(renderer, scene);
@@ -376,6 +388,8 @@ document.querySelectorAll(".round[data-g]").forEach((r) => {
 
 // ---------- scroll → scene ----------
 const rounds = [...document.querySelectorAll(".round")];
+const endBtn = document.querySelector(".round--end .btn-red");   // CSS keeps it pressable the whole time (see style.css: no redraw when its caption comes on), so a pointer press counts only while the caption is up
+if (endBtn) endBtn.addEventListener("click", (e) => { if (e.detail && !endBtn.parentElement.classList.contains("on")) e.preventDefault(); });
 const mouse = { x: 0, y: 0 }, look = { x: 0, y: 0 };
 addEventListener("pointermove", (e) => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; });
 let progress = 0, shown = 0, alive = true;
@@ -393,6 +407,8 @@ ScrollTrigger.create({ trigger: ".tour", start: "top top", end: "bottom bottom",
 apply(0);
 
 const clock = new THREE.Clock();
+await prepare();   // again for the finished look (the reflections and the baked light changed the programs)
+let FR = 0;
 renderer.setAnimationLoop(() => {
   if (!alive && progress >= 1) return;
   const dt = clock.getDelta(); opening(dt);
@@ -418,6 +434,6 @@ renderer.setAnimationLoop(() => {
   if (motes) { const e = clock.elapsedTime; motes.visible = camera.position.y < 3.1; motes.position.set(Math.sin(e * 0.11) * 0.14, Math.sin(e * 0.07) * 0.1, Math.cos(e * 0.09) * 0.14); }
   pickReflection(dt);
   document.body.classList.toggle("over", camera.position.y > 5);      // seen from above the model gets a tilt-shift blur (CSS), like a miniature
-  composer.render();
+  composer.render(); if (!FR) { FR = 1; performance.mark("tour-ready"); }   // the first picture is up (read by _확인도구/loadtime.cjs)
 });
 }

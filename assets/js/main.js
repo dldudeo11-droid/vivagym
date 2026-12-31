@@ -14,7 +14,7 @@
   if (reduce || !window.gsap) { if (loader) loader.remove(); return; }
   gsap.registerPlugin(ScrollTrigger);
   // 3D tour (tour.js) replaces hero + photo run when WebGL2 exists; it removes .gl again if it fails
-  var gl = !!document.createElement("canvas").getContext("webgl2");
+  var gl = document.body.classList.contains("gl") || !!document.createElement("canvas").getContext("webgl2");   // index.html asked once already, before first paint: asking again built one more 3D context (about 0.2 s on a first visit)
   if (gl) document.body.classList.add("gl");
 
   // 0. loader: letters scatter in, snap together, curtain lifts
